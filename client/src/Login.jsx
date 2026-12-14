@@ -31,7 +31,6 @@ export default function Login({ onAuth }) {
     [onAuth]
   );
 
-  
   useEffect(() => {
     if (!GOOGLE_CLIENT_ID) return;
     let cancelled = false;
@@ -79,7 +78,13 @@ export default function Login({ onAuth }) {
     <div className="auth">
       <div className="auth__card">
         <span className="auth__logo-frame">
-          <img className="auth__logo" src="/logo.png" alt="" width="56" height="56" />
+          <img
+            className="auth__logo"
+            src={`${import.meta.env.BASE_URL}logo.png`}
+            alt=""
+            width="56"
+            height="56"
+          />
         </span>
         <h1 className="auth__title">Stakeholder Translator (QEA)</h1>
         <p className="auth__sub">Sign in to turn test reports into stakeholder-ready narratives.</p>
