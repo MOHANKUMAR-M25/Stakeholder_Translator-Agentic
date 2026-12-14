@@ -38,6 +38,7 @@ function loadConfig() {
     execution: "standard",
     auth: "cli",
     apiKey: "",
+    backendUrl: DEFAULT_BACKEND_URL,
     webhookUrl: "",
   };
   try {
@@ -374,7 +375,8 @@ export default function StakeholderTranslator({ user, onSignOut }) {
   useEffect(() => {
     let cancelled = false;
     const check = () => {
-      fetch(`${config.backendUrl.replace(/\/$/, "")}/api/health`)
+      const backendUrl = config.backendUrl || DEFAULT_BACKEND_URL;
+      fetch(`${backendUrl.replace(/\/$/, "")}/api/health`)
         .then((r) => r.json())
         .then((data) => !cancelled && setHealth(data))
         .catch(() => !cancelled && setHealth({ ok: false }));
